@@ -2,7 +2,7 @@
 ## Ideas from awwaiid
 
 "apply" primitive
-* 2 inputs: function and value
+* 2 inputs: value and function
 * 1 output: return value
 * "function" is a [] block
 * value is put into first _ in block
@@ -14,7 +14,7 @@ For Loop:
 ```
 [
   // Loop var and range
-  _#index _#from _#to _#action
+  _#index [ _#from [ _#to [ _#action
 
   // Initialize
   @from @index move
@@ -31,17 +31,18 @@ For Loop:
   @loop jump
 
   _#done
-]#for
+]]]#for
 
-0 1 5 [ _ 1 + ] for
+// what we really want is some useful 1-argument curry...
 
-// Execution:
-// 0 1 5 [ 1 1 + ] for _
-// 0 1 5 [ 2 1 + ] for _
-// 0 1 5 [ 3 1 + ] for _
-// 0 1 5 [ 4 1 + ] for _
-// 0 1 5 [ 5 1 + ] for _
-// 0 1 5 [ 6 1 + ] for _
-// 0 1 5 [ 6 1 + ] for 7
-// END
+0 1 5 [ _ 1 + ] @for apply apply apply apply _
+
+@for 0 apply 1 apply 5 apply [_ 1 +] apply
+
+[_ 1 +] [5 [1 [0 @for apply] apply] apply] apply _
+
+// I guess we could pass a list?
+[0 1 5 [_ 1 +]] @for apply
+
+
 ```
