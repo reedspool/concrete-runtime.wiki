@@ -2,7 +2,8 @@
 ## Ideas
 
 For Loop:
-```[
+```
+[
   // Loop var and range
   _#index _#from _#to _#action
 
